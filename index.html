@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseAI - Smart Fitness Trainer</title>
+    <!-- Font Awesome for sleek modern icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification System -->
+    <div id="notification-container" class="notification-container"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" id="nav-logo"><i class="fa-solid fa-heart-pulse"></i> PulseAI</a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav class="nav-menu" id="nav-menu">
+                <a href="#" class="nav-link active" data-target="home-section">Home</a>
+                <a href="#" class="nav-link" data-target="about-section">About</a>
+                <a href="#" class="nav-link" data-target="contact-section">Contact</a>
+                <a href="#" class="nav-link guest-only" data-target="login-section">Login</a>
+                <a href="#" class="nav-link guest-only btn-nav" data-target="register-section">Sign Up</a>
+                <a href="#" class="nav-link auth-only hidden" data-target="dashboard-section">Dashboard</a>
+                <a href="#" class="nav-link auth-only hidden" id="logout-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="main-content">
+
+        <!-- Home Section -->
+        <section id="home-section" class="view-section active-view">
+            <div class="hero-container">
+                <div class="hero-text">
+                    <h1>Your AI-Powered <span class="highlight">Personal Trainer</span></h1>
+                    <p>PulseAI analyzes your goals, tracks metrics, and generates optimized hyper-personalized workout plans tailored entirely to your lifestyle.</p>
+                    <div class="hero-actions">
+                        <button class="btn btn-primary" data-target="register-section">Start Training Free</button>
+                        <button class="btn btn-secondary" data-target="about-section">Learn More</button>
+                    </div>
+                </div>
+                <div class="hero-features">
+                    <div class="feature-card">
+                        <i class="fa-solid fa-brain feature-icon"></i>
+                        <h3>Adaptive AI</h3>
+                        <p>Workouts adjust dynamically based on your physical progression and feedback loops.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fa-solid fa-utensils feature-icon"></i>
+                        <h3>Smart Nutrition</h3>
+                        <p>Macros and clean meal formulations matched cleanly to your fitness destination.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about-section" class="view-section">
+            <div class="container small-container">
+                <h2>About <span class="highlight">PulseAI</span></h2>
+                <p class="section-subtitle">Bridging the gap between cutting-edge data models and peak physical conditioning.</p>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <span class="step-number">01</span>
+                        <h4>Data-Driven Baseline</h4>
+                        <p>We analyze your height, weight, biometric targets, and historical output to baseline your starting metrics safely.</p>
+                    </div>
+                    <div class="about-card">
+                        <span class="step-number">02</span>
+                        <h4>No Cookie-Cutter Routines</h4>
+                        <p>Every rep, rest duration, and caloric assignment is computed uniquely using advanced algorithmic modeling.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact-section" class="view-section">
+            <div class="container max-w-md">
+                <div class="form-card">
+                    <h2>Get In Touch</h2>
+                    <p class="form-subtitle">Have feature requests or need technical support? Drop us a line.</p>
+                    <form id="contact-form" novalidate>
+                        <div class="input-group">
+                            <label for="contact-name">Full Name</label>
+                            <input type="text" id="contact-name" placeholder="John Doe" required>
+                            <span class="error-msg">Name is required</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact-email">Email Address</label>
+                            <input type="email" id="contact-email" placeholder="john@example.com" required>
+                            <span class="error-msg">Provide a valid email</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="contact-message">Message</label>
+                            <textarea id="contact-message" rows="4" placeholder="How can our systems help you?" required></textarea>
+                            <span class="error-msg">Message cannot be empty</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login-section" class="view-section">
+            <div class="container max-w-sm">
+                <div class="form-card">
+                    <h2>Welcome Back</h2>
+                    <p class="form-subtitle">Log in to sync your routines and metrics.</p>
+                    <form id="login-form" novalidate>
+                        <div class="input-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="name@domain.com" required>
+                            <span class="error-msg">Enter a valid email address</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                            <span class="error-msg">Password is required</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    </form>
+                    <p class="auth-switch">Don't have an account? <a href="#" data-target="register-section">Sign up here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register-section" class="view-section">
+            <div class="container max-w-md">
+                <div class="form-card">
+                    <h2>Create Account</h2>
+                    <p class="form-subtitle">Initialize your profile to deploy your personal AI model.</p>
+                    <form id="register-form" novalidate>
+                        <div class="input-group">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" placeholder="Alex Morgan" required>
+                            <span class="error-msg">Name must be at least 2 characters</span>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="alex@domain.com" required>
+                            <span class="error-msg">Enter a valid email address</span>
+                        </div>
+                        <div class="input-group-row">
+                            <div class="input-group">
+                                <label for="reg-age">Age</label>
+                                <input type="number" id="reg-age" min="12" max="100" placeholder="25" required>
+                                <span class="error-msg">Age (12-100)</span>
+                            </div>
+                            <div class="input-group">
+                                <label for="reg-goal">Primary Goal</label>
+                                <select id="reg-goal" required>
+                                    <option value="" disabled selected>Select goal</option>
+                                    <option value="Fat Loss">Fat Loss</option>
+                                    <option value="Muscle Building">Muscle Building</option>
+                                    <option value="Endurance">Endurance</option>
+                                    <option value="General Health">General Health</option>
+                                </select>
+                                <span class="error-msg">Select a target</span>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" placeholder="Minimum 6 characters" minlength="6" required>
+                            <span class="error-msg">Password must be at least 6 characters</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Deploy My Trainer</button>
+                    </form>
+                    <p class="auth-switch">Already initialized? <a href="#" data-target="login-section">Login here</a></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dashboard Section (Protected) -->
+        <section id="dashboard-section" class="view-section">
+            <div class="container">
+                <div class="dashboard-header">
+                    <div>
+                        <h1>Welcome Back, <span id="dash-user-name" class="highlight">Athlete</span>!</h1>
+                        <p>Here is the analytical output of your AI engine today.</p>
+                    </div>
+                    <div class="user-badge">
+                        <i class="fa-solid fa-user-shield"></i> Standard Account
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dash-card">
+                        <h3><i class="fa-solid fa-address-card"></i> Core Profile Data</h3>
+                        <div class="profile-meta-list">
+                            <div class="meta-item"><span>Email:</span> <strong id="dash-user-email">-</strong></div>
+                            <div class="meta-item"><span>Age Group:</span> <strong id="dash-user-age">-</strong></div>
+                            <div class="meta-item"><span>Target Focus:</span> <strong id="dash-user-goal" class="badge-accent">-</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="dash-card featured-card">
+                        <h3><i class="fa-solid fa-robot"></i> Dynamic AI Generation</h3>
+                        <div id="ai-plan-loading" class="loader-placeholder">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i> Processing metrics...
+                        </div>
+                        <div id="ai-plan-content" class="hidden">
+                            <h4 id="ai-plan-title">Custom Routine</h4>
+                            <p class="accent-paragraph">Based on your focus configuration, the neural system recommends this immediate structural sequence:</p>
+                            <ul class="routine-steps" id="ai-routine-steps"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- App Logic Entry point -->
+    <script type="module" src="script.js"></script>
+</body>
+</html>
